@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,6 +151,47 @@ canvas{
     0%{ transform:translateY(0) rotate(0deg); opacity:1; }
     100%{ transform:translateY(100vh) rotate(360deg); opacity:0; }
 }
+
+/* New: Floating Love Messages */
+.loveMsg{
+    position:absolute;
+    font-size:20px;
+    color:#ff69b4;
+    opacity:0.7;
+    animation:floatLove 8s linear forwards;
+    pointer-events:none;
+}
+@keyframes floatLove{
+    0%{ transform:translateY(100vh) rotate(0deg); opacity:0; }
+    20%{ opacity:1; }
+    100%{ transform:translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* New: Pulsing I Love You */
+#iLoveYou{
+    font-size:4em;
+    font-family:'Great Vibes',cursive;
+    color:#ff1493;
+    animation:pulse 2s infinite;
+    text-shadow:0 0 30px #ff69b4;
+}
+@keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.1); }
+}
+
+/* New: Sparkle effect */
+.sparkle{
+    position:absolute;
+    font-size:15px;
+    color:gold;
+    animation:sparkleAnim 3s linear forwards;
+}
+@keyframes sparkleAnim{
+    0%{ opacity:1; transform:scale(0); }
+    50%{ opacity:1; transform:scale(1); }
+    100%{ opacity:0; transform:scale(0); }
+}
 </style>
 </head>
 <body>
@@ -211,6 +253,16 @@ allow="autoplay; encrypted-media">
 <canvas id="fireworks"></canvas>
 <h1 class="glowText">Untuk Kita 💖</h1>
 <p>Cinta ini akan bersinar seperti langit penuh bintang ✨</p>
+<button onclick="nextPage('page6')">I Love You💕</button>
+</div>
+
+<!-- NEW PAGE 6 (I Love You Special Page) -->
+<div id="page6" class="page">
+<div class="glass">
+<h1 id="iLoveYou">I Love You 💖</h1>
+<p style="font-size:20px; margin-top:20px;">Aku mencintaimu lebih dari kata-kata yang bisa ku ungkapkan. 💕</p>
+<button onclick="startLoveMessages(); startSparkles();">Klik untuk Lebih Banyak Cinta 💞</button>
+</div>
 </div>
 
 <script>
@@ -224,6 +276,7 @@ function nextPage(id){
     document.getElementById(id).style.transform="scale(1)";
     if(id==="page4b") showRindu();  // kata RINDU muncul
     if(id==="page5") startHeartsUp(); startConfetti();
+    if(id==="page6") startExtraEffects(); // Tambahan efek di page6
 }
 
 /* PIN */
@@ -290,7 +343,9 @@ Aku ingin berjalan bersamamu,
 tertawa bersamamu,
 dan mencintaimu lebih dalam setiap hari.
 
-Aku bersyukur memilikimu 💖`;
+Aku bersyukur memilikimu 💖
+
+I Love You! 💕`;
 
 let i=0;
 function startTyping(){
@@ -310,6 +365,46 @@ function showRindu(){
         rIndex++;
         setTimeout(showRindu, 500);
     }
+}
+
+/* New: Floating Love Messages */
+function startLoveMessages(){
+    const container=document.querySelector('.hearts');
+    const messages = ["I Love You", "Cinta Abadi", "Forever Yours", "My Heart is Yours"];
+    for(let i=0;i<10;i++){
+        setTimeout(()=>{
+            let msg=document.createElement("div");
+            msg.className="loveMsg";
+            msg.innerHTML=messages[Math.floor(Math.random()*messages.length)] + " 💖";
+            msg.style.left=Math.random()*90+"vw";
+            container.appendChild(msg);
+            setTimeout(()=>msg.remove(),8000);
+        },i*1000);
+    }
+}
+
+/* New: Sparkle Effect */
+function startSparkles(){
+    const container=document.querySelector('.hearts');
+    for(let i=0;i<20;i++){
+        setTimeout(()=>{
+            let sparkle=document.createElement("div");
+            sparkle.className="sparkle";
+            sparkle.innerHTML="✨";
+            sparkle.style.left=Math.random()*100+"vw";
+            sparkle.style.top=Math.random()*100+"vh";
+            container.appendChild(sparkle);
+            setTimeout(()=>sparkle.remove(),3000);
+        },i*300);
+    }
+}
+
+/* New: Extra Effects for Page 6 */
+function startExtraEffects(){
+    startLoveMessages();
+    startSparkles();
+    // Tambahkan lebih banyak hati jatuh
+    startHearts();
 }
 
 /* Fireworks + Stars + Shooting Stars */
